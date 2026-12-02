@@ -1,16 +1,13 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Poppins } from "next/font/google";
 import "./globals.css";
+import { cn } from "@/lib/utils";
+import { TanstackQueryProvider } from "@/providers/tanstack-query-provider";
+import { AuthStoreProviderWrapper } from "@/components/commons/auth-store-provider-wrapper";
+import { Suspense } from "react";
+import { Toaster } from "@/components/ui/toast";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const poppins = Poppins({ style: "normal", weight: "400" });
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -19,11 +16,17 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className={cn("h-full", "antialiased", poppins.className)}>
+      <body className="min-h-full flex flex-col">
+        <TanstackQueryProvider>
+          <Suspense fallback={null}>
+            <AuthStoreProviderWrapper>
+              {children}
+              <Toaster />
+            </AuthStoreProviderWrapper>
+          </Suspense>
+        </TanstackQueryProvider>
+      </body>
     </html>
   );
 }
