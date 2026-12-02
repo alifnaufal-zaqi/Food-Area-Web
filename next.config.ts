@@ -12,6 +12,9 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  images: {
+    remotePatterns: [new URL("http://localhost:8080/public/**")],
+  },
 };
 
 export default nextConfig;

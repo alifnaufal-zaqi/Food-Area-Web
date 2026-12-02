@@ -21,8 +21,8 @@ export default async function proxy(request: NextRequest) {
         },
       });
 
-      const cookieHeader = headers["set-cookie"]?.map((cookie) => cookie.split(";")[0]);
-      const newAccessToken = cookieHeader?.[0].split("=")[1];
+      const cookieHeader = headers["set-cookie"]?.map((cookie) => cookie.split("; ")).flat();
+      const newAccessToken = cookieHeader?.[0]?.split("=")[1];
 
       if (!newAccessToken) {
         return NextResponse.redirect(new URL("/auth/login", request.url));
@@ -30,7 +30,9 @@ export default async function proxy(request: NextRequest) {
 
       accessToken = newAccessToken;
 
-      response.headers.append("Set-Cookie", cookieHeader?.[0] ?? "");
+      console.log(cookieHeader);
+
+      response.headers.append("Set-Cookie", cookieHeader.join("; "));
     } catch (error) {
       return NextResponse.redirect(new URL("/auth/login", request.url));
     }

@@ -6,6 +6,7 @@ import { TanstackQueryProvider } from "@/providers/tanstack-query-provider";
 import { AuthStoreProviderWrapper } from "@/components/commons/auth-store-provider-wrapper";
 import { Suspense } from "react";
 import { Toaster } from "@/components/ui/toast";
+import { ThemeProvider } from "@/providers/theme-provider";
 
 const poppins = Poppins({ style: "normal", weight: "400" });
 
@@ -16,16 +17,18 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={cn("h-full", "antialiased", poppins.className)}>
+    <html lang="en" className={cn("h-full", "antialiased", poppins.className)} suppressHydrationWarning>
       <body className="min-h-full flex flex-col">
-        <TanstackQueryProvider>
-          <Suspense fallback={null}>
-            <AuthStoreProviderWrapper>
-              {children}
-              <Toaster />
-            </AuthStoreProviderWrapper>
-          </Suspense>
-        </TanstackQueryProvider>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+          <TanstackQueryProvider>
+            <Suspense fallback={null}>
+              <AuthStoreProviderWrapper>
+                {children}
+                <Toaster />
+              </AuthStoreProviderWrapper>
+            </Suspense>
+          </TanstackQueryProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
