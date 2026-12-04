@@ -13,7 +13,15 @@ const nextConfig: NextConfig = {
     },
   },
   images: {
-    remotePatterns: [new URL("http://localhost:8080/public/**")],
+    dangerouslyAllowLocalIP: true,
+    remotePatterns: [
+      {
+        hostname: "localhost",
+        protocol: "http",
+        port: "8080",
+        pathname: "/public/**",
+      },
+    ],
   },
 };
 

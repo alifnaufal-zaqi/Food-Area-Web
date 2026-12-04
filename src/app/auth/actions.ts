@@ -1,6 +1,6 @@
 "use server";
 
-import { api } from "@/configs/axios";
+import { api } from "@/configs/axios/server";
 import { INITIAL_STATE_LOGIN_FORM } from "@/constants/auth-constant";
 import { LoginFormState, RegisterFormState, Profile } from "@/types/auth";
 import { loginFormSchema, registerFormSchema } from "@/validations/auth-validation";

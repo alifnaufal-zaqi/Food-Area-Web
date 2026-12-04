@@ -5,6 +5,6 @@ export const metadata: Metadata = {
   title: "Foodarea | Dashboard",
 };
 
-export default function DashboardAdminPage() {
+export default async function DashboardAdminPage() {
   return <DashboardAdmin />;
 }

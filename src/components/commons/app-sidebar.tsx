@@ -38,8 +38,6 @@ export function AppSidebar() {
     return null;
   }
 
-  console.log(profile);
-
   return (
     <Sidebar collapsible="icon">
       <SidebarHeader>

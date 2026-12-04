@@ -1,15 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { api } from "./configs/axios";
+import { api } from "./configs/axios/server";
 import { Profile } from "./types/auth";
-import { cookies } from "next/headers";
 
 export default async function proxy(request: NextRequest) {
   let accessToken = request.cookies.get("accessToken")?.value;
   const refreshToken = request.cookies.get("refreshToken")?.value;
-
-  if (!accessToken && !refreshToken && request.nextUrl.pathname.startsWith("/dashboard")) {
-    return NextResponse.redirect(new URL("/auth/login", request.url));
-  }
 
   const response = NextResponse.next();
 
@@ -30,12 +25,14 @@ export default async function proxy(request: NextRequest) {
 
       accessToken = newAccessToken;
 
-      console.log(cookieHeader);
-
       response.headers.append("Set-Cookie", cookieHeader.join("; "));
     } catch (error) {
       return NextResponse.redirect(new URL("/auth/login", request.url));
     }
+  }
+
+  if (!accessToken && !refreshToken && request.nextUrl.pathname.startsWith("/dashboard")) {
+    return NextResponse.redirect(new URL("/auth/login", request.url));
   }
 
   const token = {
