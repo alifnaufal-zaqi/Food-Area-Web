@@ -131,3 +131,25 @@ export async function register(prevState: RegisterFormState, formData: FormData)
 
   redirect(`/dashboard/${role.toLowerCase()}`);
 }
+
+export async function logout() {
+  const cookieStore = await cookies();
+  const accessToken = cookieStore.get("accessToken");
+  const refreshToken = cookieStore.get("refreshToken");
+
+  try {
+    await api.delete("/auth/logout", {
+      headers: {
+        Cookie: `accessToken=${accessToken?.value}; refreshToken=${refreshToken?.value}`,
+      },
+    });
+    cookieStore.delete("profile");
+    cookieStore.delete("accessToken");
+    cookieStore.delete("refreshToken");
+    revalidatePath("/dashboard", "layout");
+  } catch (error) {
+    console.error(error);
+  }
+
+  redirect("/auth/login");
+}

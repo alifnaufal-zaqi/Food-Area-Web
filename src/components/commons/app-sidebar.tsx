@@ -28,6 +28,7 @@ import {
 } from "../ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { EllipsisVertical, LogOut } from "lucide-react";
+import { logout } from "@/app/auth/actions";
 
 export function AppSidebar() {
   const { isMobile } = useSidebar();
@@ -110,7 +111,7 @@ export function AppSidebar() {
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
                 <DropdownMenuGroup>
-                  <DropdownMenuItem onClick={() => {}}>
+                  <DropdownMenuItem onClick={() => logout()}>
                     <LogOut />
                     Logout
                   </DropdownMenuItem>
