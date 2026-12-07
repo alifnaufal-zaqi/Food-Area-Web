@@ -4,17 +4,16 @@ import { createColumnHelper } from "@tanstack/react-table";
 import { DataTableFeatures } from "../../../../../configs/data-feature";
 import { Tenant } from "@/types/tenant";
 import Image from "next/image";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { Button } from "@/components/ui/button";
-import { EllipsisVertical, Eye, Pencil, Trash } from "lucide-react";
+import { Eye, Pencil, Trash } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "cn";
 import { DropdownAction } from "@/components/commons/dropdown-action";
+import Link from "next/link";
 
 const columHelper = createColumnHelper<DataTableFeatures, Tenant>();
 
-export function createColumnTableContentTenant(onAction: ({ data, type }: { data: Tenant; type: "update" | "delete" | "detail" }) => void) {
+export function createColumnTableContentTenant(onAction: ({ data, type }: { data: Tenant; type: "update" | "delete" }) => void) {
   return columHelper.columns([
     columHelper.display({
       header: "No",
@@ -70,12 +69,13 @@ export function createColumnTableContentTenant(onAction: ({ data, type }: { data
             actions={[
               {
                 label: (
-                  <span className="flex items-center gap-2">
-                    <Eye />
-                    Detail
-                  </span>
+                  <Link href={`/dashboard/admin/tenant/${data.id}`}>
+                    <span className="flex items-center gap-2">
+                      <Eye />
+                      Detail
+                    </span>
+                  </Link>
                 ),
-                action: () => onAction({ data, type: "detail" }),
               },
               {
                 label: (

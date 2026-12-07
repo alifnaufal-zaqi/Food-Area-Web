@@ -5,6 +5,8 @@ import { Card } from "../ui/card";
 import { Button } from "../ui/button";
 import { ArrowLeft, ArrowRight, Loader2 } from "lucide-react";
 import { DataTableProps } from "@/types/data-table";
+import { FilterSelect } from "./filter-select";
+import { LIMIT_OPTION_CONSTANT } from "@/constants/pagination-constant";
 
 export function DataTable<TData extends RowData>({ columns, data, loading, total, pagination, setPagination }: DataTableProps<TData>) {
   const table = useTable({
@@ -70,13 +72,19 @@ export function DataTable<TData extends RowData>({ columns, data, loading, total
           </TableBody>
         </Table>
       </Card>
-      <div className="flex items-center justify-end space-x-2 py-4">
-        <Button variant="outline" size="sm" onClick={() => table.previousPage()} disabled={!table.getCanPreviousPage()}>
-          <ArrowLeft />
-        </Button>
-        <Button variant="outline" size="sm" onClick={() => table.nextPage()} disabled={!table.getCanNextPage()}>
-          <ArrowRight />
-        </Button>
+      <div className="flex justify-between items-center">
+        <FilterSelect items={LIMIT_OPTION_CONSTANT} defaultValue={"10"} onValueChange={(value) => setPagination((prev) => ({ ...prev, pageSize: value }))} />
+        <div className="flex items-center justify-end space-x-2 py-4">
+          <Button variant="outline" size="sm" onClick={() => table.previousPage()} disabled={!table.getCanPreviousPage()}>
+            <ArrowLeft />
+          </Button>
+          <Button variant="outline" size="sm" disabled>
+            {pagination.pageIndex + 1}
+          </Button>
+          <Button variant="outline" size="sm" onClick={() => table.nextPage()} disabled={!table.getCanNextPage()}>
+            <ArrowRight />
+          </Button>
+        </div>
       </div>
     </div>
   );

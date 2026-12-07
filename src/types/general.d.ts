@@ -7,7 +7,10 @@ export type FormState = {
 
 export type Preview = { file?: File; displayUrl: string };
 
-export type OptionSelect = { label: string; value: string };
+export type OptionSelect<T> = {
+  label: string;
+  value: T;
+};
 
 export type ApiResponse<T> = {
   success: boolean;

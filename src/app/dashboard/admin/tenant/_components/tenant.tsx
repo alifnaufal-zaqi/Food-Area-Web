@@ -17,10 +17,11 @@ import { toast } from "@/components/ui/toast";
 import { ApiResponse } from "@/types/general";
 import { DialogDeleteTenant } from "./dialog-delete";
 import { DialogUpdateTenant } from "./dialog-update";
+import { FilterSelect } from "@/components/commons/filter-select";
 
 export function TenantManagement() {
   const [status, setStatus] = useState<"ACTIVE" | "INACTIVE" | null>(null);
-  const [selectedAction, setSelectedAction] = useState<{ data: Tenant; type: "update" | "delete" | "detail" } | null>(null);
+  const [selectedAction, setSelectedAction] = useState<{ data: Tenant; type: "update" | "delete" } | null>(null);
   const { search, handleSearch, pagination, setPagination } = useDataTable();
   const {
     data: responseTenant,
@@ -55,23 +56,10 @@ export function TenantManagement() {
       <div className="flex flex-col lg:flex-row mb-4 gap-2 justify-between w-full">
         <h1 className="text-2xl font-bold w-xl">Manajemen Tenant</h1>
         <div className="w-full flex gap-2 justify-end">
-          <Input placeholder="Search by name or category" onChange={(event) => handleSearch(event.target.value)} />
-          <Select onValueChange={(value) => setStatus(value as typeof status)} items={TENANT_STATUS_CONSTANT} defaultValue={null}>
-            <SelectTrigger>
-              <SelectValue placeholder="Status" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectGroup>
-                {TENANT_STATUS_CONSTANT.map((status) => (
-                  <SelectItem key={status.value} value={status.value}>
-                    {status.label}
-                  </SelectItem>
-                ))}
-              </SelectGroup>
-            </SelectContent>
-          </Select>
+          <Input placeholder="Cari tenant berdasarkan nama" onChange={(event) => handleSearch(event.target.value)} />
+          <FilterSelect items={TENANT_STATUS_CONSTANT} defaultValue={null} onValueChange={(value) => setStatus(value)} />
           <Dialog>
-            <DialogTrigger render={<Button variant={"outline"} />}>Create</DialogTrigger>
+            <DialogTrigger render={<Button />}>Buat</DialogTrigger>
             <DialogCreate refetch={refetchTenant} />
           </Dialog>
         </div>
