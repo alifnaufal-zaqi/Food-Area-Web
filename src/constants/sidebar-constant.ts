@@ -55,22 +55,22 @@ export const SIDEBAR_MENU_LIST = {
     {
       title: "Manajemen Kategori Menu",
       icon: LayoutGrid,
-      url: "/dashboard/customer/category-menu",
+      url: "/dashboard/tenant/category",
     },
     {
       title: "Manajemen Menu",
       icon: CakeSlice,
-      url: "/dashboard/customer/menu",
+      url: "/dashboard/tenant/menu",
     },
     {
       title: "Manajemen Staff",
       icon: CakeSlice,
-      url: "/dashboard/customer/staff",
+      url: "/dashboard/tenant/staff",
     },
     {
       title: "Order",
       icon: ShoppingBag,
-      url: "/dashboard/customer",
+      url: "/dashboard/tenant/order",
     },
   ],
 } satisfies SidebarMenu;
