@@ -8,7 +8,6 @@ import { Input } from "@/components/ui/input";
 import { Dialog, DialogTrigger } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { useDataTable } from "@/hooks/use-data-table";
-import { Select, SelectValue, SelectTrigger, SelectContent, SelectGroup, SelectItem } from "@/components/ui/select";
 import { TENANT_STATUS_CONSTANT } from "@/constants/tenant-constant";
 import { DialogCreate } from "./dialog-create";
 import { useQuery } from "@tanstack/react-query";
@@ -57,7 +56,7 @@ export function TenantManagement() {
         <h1 className="text-2xl font-bold w-xl">Manajemen Tenant</h1>
         <div className="w-full flex gap-2 justify-end">
           <Input placeholder="Cari tenant berdasarkan nama" onChange={(event) => handleSearch(event.target.value)} />
-          <FilterSelect items={TENANT_STATUS_CONSTANT} defaultValue={null} onValueChange={(value) => setStatus(value)} />
+          <FilterSelect placeholder="Status" items={TENANT_STATUS_CONSTANT} defaultValue={null} onValueChange={(value) => setStatus(value)} />
           <Dialog>
             <DialogTrigger render={<Button />}>Buat</DialogTrigger>
             <DialogCreate refetch={refetchTenant} />

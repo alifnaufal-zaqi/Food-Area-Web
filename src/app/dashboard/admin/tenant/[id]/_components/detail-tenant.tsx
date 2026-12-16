@@ -119,8 +119,8 @@ export function DetailTenant({ id }: { id: string }) {
           <h2 className="text-muted-foreground text-sm">Tenant User</h2>
           <div className="flex gap-2 my-4">
             <Input placeholder="Cari tenant user berdasarkan nama" onChange={(event) => handleSearch(event.target.value)} />
-            <FilterSelect items={TENANT_USER_STATUS_CONSTANT} defaultValue={null} onValueChange={(value) => setStatus(value)} />
-            <FilterSelect items={TENANT_USER_ROLE_CONSTANT} defaultValue={null} onValueChange={(value) => setRole(value)} />
+            <FilterSelect placeholder="Status" items={TENANT_USER_STATUS_CONSTANT} defaultValue={null} onValueChange={(value) => setStatus(value)} />
+            <FilterSelect placeholder="Role" items={TENANT_USER_ROLE_CONSTANT} defaultValue={null} onValueChange={(value) => setRole(value)} />
             <Dialog>
               <DialogTrigger render={<Button />}>Buat</DialogTrigger>
               <DialogCreate refetch={refetchTenantUsers} tenantId={id} />
